@@ -56,7 +56,6 @@ a { color: inherit; }
 /* header */
 .top__inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 26px 0; }
 .name { font-weight: 600; text-decoration: none; }
-.name span { color: var(--muted); font-weight: 400; }
 .top__links { display: flex; gap: 28px; font-size: 16px; }
 .top__links a { text-decoration: none; color: var(--muted); transition: color .15s; }
 .top__links a:hover { color: var(--ink); }
