@@ -4,242 +4,144 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Тимофей — Telegram-боты и сайты на заказ</title>
-  <meta name="description" content="Делаю Telegram-ботов и сайты под ключ: бот-магазин, приём заявок, бот-визитка, лендинги. Python, aiogram 3.">
-  <meta name="theme-color" content="#0a0c16">
+  <meta name="description" content="Делаю Telegram-ботов и простые сайты: бот-магазин, приём заявок, бот-визитка, лендинг. Python, aiogram 3.">
+  <meta name="theme-color" content="#f5f2ea">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Тимофей — Telegram-боты и сайты на заказ">
-  <meta property="og:description" content="Бот-магазин, приём заявок, бот-визитка, лендинги. Python, aiogram 3.">
+  <meta property="og:description" content="Бот-магазин, приём заявок, бот-визитка, лендинг. Python, aiogram 3.">
   <meta property="og:image" content="https://qyvrex.github.io/assets/og.jpg">
   <meta property="og:url" content="https://qyvrex.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
 
-  <header class="nav" id="top">
-    <div class="container nav__inner">
-      <a class="logo" href="#top" aria-label="На главную">
-        <span class="logo__mark" aria-hidden="true">T</span>
-        <span>Тимофей</span>
-      </a>
-      <nav class="nav__links" aria-label="Разделы">
-        <a href="#services">Услуги</a>
-        <a href="#projects">Проекты</a>
-        <a href="#process">Как работаю</a>
-        <a href="#contact">Контакты</a>
+  <header class="top" id="top">
+    <div class="wrap top__inner">
+      <a class="name" href="#top">Тимофей <span>/ qyvrex</span></a>
+      <nav class="top__links" aria-label="Разделы">
+        <a href="#services">Что делаю</a>
+        <a href="#work">Работы</a>
+        <a href="#how">Как работаем</a>
+        <a href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Telegram ↗</a>
       </nav>
-      <a class="btn btn--small" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Написать</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="container hero__grid">
-        <div class="hero__copy">
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Telegram-боты · сайты</p>
-          <h1>Боты и сайты<br><span class="grad">под ключ</span></h1>
-          <p class="lead">Делаю Telegram-ботов и сайты, которые приводят заявки: магазин в&nbsp;Telegram, запись клиентов, визитка, лендинг. От&nbsp;идеи до&nbsp;запуска.</p>
-          <div class="hero__cta">
-            <a class="btn" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.9 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.6.1 1.8-.7L23 5.8c.2-1-.7-1.7-1.5-1.3Z" fill="currentColor"/></svg>
-              Обсудить проект
-            </a>
-            <a class="btn btn--ghost" href="#projects">Смотреть проекты</a>
-          </div>
-          <ul class="hero__facts" aria-label="Коротко">
-            <li><strong>Python</strong><span>aiogram 3</span></li>
-            <li><strong>Под ключ</strong><span>от ТЗ до запуска</span></li>
-            <li><strong>Без хаоса</strong><span>тексты меняются без программиста</span></li>
-          </ul>
+    <section class="hero wrap">
+      <div class="hero__text">
+        <h1>Привет, я&nbsp;Тимофей. Делаю <span class="nw">Telegram-ботов</span> и&nbsp;простые сайты.</h1>
+        <p class="hero__lead">Учусь и&nbsp;параллельно беру заказы: бот, который принимает заявки или продаёт товары, лендинг для вашей услуги. Пишу сам, на&nbsp;Python и&nbsp;чистом HTML, без конструкторов, и&nbsp;объясняю, как всё устроено.</p>
+        <div class="hero__actions">
+          <a class="btn" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Написать в Telegram</a>
+          <a class="under" href="#work">Посмотреть, что уже сделал</a>
         </div>
+      </div>
 
-        <div class="hero__visual" aria-hidden="true">
-          <div class="phone">
-            <div class="phone__screen">
-              <div class="tg-bar">
-                <div class="status"><span>9:41</span><i class="island"></i><span class="status__icons"><b></b><b></b><b></b><b></b></span></div>
-                <div class="tg-nav">
-                  <span class="tg-back">‹ Чаты</span>
-                  <span class="tg-title">Портфолио<small>бот</small></span>
-                  <span class="tg-avatar">T</span>
-                </div>
-              </div>
-              <div class="tg-chat">
-                <div class="bubble">
-                  <div class="bubble__media">
-                    <span class="pill">TELEGRAM-БОТЫ · САЙТЫ</span>
-                    <strong>Боты и сайты</strong>
-                    <strong class="accent">под ключ</strong>
-                  </div>
-                  <div class="bubble__text">
-                    <b>Привет! Я Тимофей</b>
-                    <p>Делаю Telegram-ботов и сайты на заказ. Выбери раздел:</p>
-                    <time>9:41</time>
-                  </div>
-                </div>
-                <div class="kb">
-                  <span>Обо мне</span><span>Услуги</span><span>Проекты</span><span>Контакты</span>
-                  <span class="kb__wide">Написать мне</span>
-                </div>
-                <div class="out">Нужен бот для магазина <time>9:42 ✓✓</time></div>
-              </div>
-            </div>
+      <figure class="chat">
+        <div class="chat__head" aria-hidden="true">
+          <span class="chat__ava">Т</span>
+          <span><b>Портфолио Тимофея</b><small>бот</small></span>
+        </div>
+        <div class="chat__body" aria-hidden="true">
+          <div class="msg msg--in">
+            <b>Привет! Я Тимофей 👋</b>
+            <p>Делаю <b>Telegram-ботов</b> и <b>сайты</b> на заказ: от визитки до магазина с корзиной и заявками.</p>
+            <p>Выбери раздел 👇</p>
+            <time>14:02</time>
           </div>
-          <div class="notif">
-            <span class="notif__icon"><svg viewBox="0 0 24 24"><path d="M21.5 4.5 2.9 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.6.1 1.8-.7L23 5.8c.2-1-.7-1.7-1.5-1.3Z" fill="#fff"/></svg></span>
-            <span class="notif__body">
-              <span class="notif__meta"><em>TELEGRAM</em><em>сейчас</em></span>
-              <b>Новая заявка из портфолио</b>
-              <span>Клиент: Нужен бот для магазина</span>
-            </span>
+          <div class="keys">
+            <span>🙋 Обо мне</span><span>🧩 Услуги</span>
+            <span>💼 Проекты</span><span>📬 Контакты</span>
+            <span class="keys__wide">✉️ Написать мне</span>
+          </div>
+          <div class="msg msg--out">
+            Здравствуйте! Нужен бот для записи в барбершоп
+            <time>14:05 ✓✓</time>
           </div>
         </div>
+        <figcaption>Так выглядит мой бот. Его можно <a href="https://t.me/port_qq_bot" target="_blank" rel="noopener">открыть и потыкать</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section class="block wrap" id="services">
+      <h2>Что делаю</h2>
+      <ul class="rows">
+        <li>
+          <h3>Бот-магазин</h3>
+          <p>Магазин прямо в Telegram, без сайта и приложения. Каталог, корзина, заказ приходит вам в личку. Оплату подключу ту, что удобна вам: карты, ЕРИП, Telegram Stars или крипта.</p>
+        </li>
+        <li>
+          <h3>Бот для заявок и записи</h3>
+          <p>Клиент выбирает услугу, оставляет имя, телефон и удобное время. Заявка сразу приходит вам, даже если вы в этот момент заняты. Можно делать рассылки по клиентам.</p>
+        </li>
+        <li>
+          <h3>Бот-визитка</h3>
+          <p>Рассказывает о вас и ваших услугах, принимает сообщения и пересылает их вам. Тексты потом меняете сами, в одном файле.</p>
+        </li>
+        <li>
+          <h3>Сайт или лендинг</h3>
+          <p>Одна страница про вашу услугу: цены, фото, как связаться. Нормально смотрится на телефоне, кнопки ведут в Telegram. Можно связать с ботом.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="block wrap" id="work">
+      <h2>Работы</h2>
+      <p class="note">Честно: я&nbsp;только начинаю, отзывов пока нет. Зато всё ниже можно открыть и&nbsp;посмотреть код.</p>
+
+      <article class="work">
+        <p class="work__meta">Telegram-бот · 2026</p>
+        <div>
+          <h3>Бот-портфолио с заявками</h3>
+          <p>Тот, что в чате выше. Разделы «Обо мне», «Услуги», «Проекты», у каждой услуги своя карточка с кнопкой «Хочу такой же». Если клиент пишет через бота, сообщение сразу приходит мне с его именем и @username.</p>
+          <p>Все тексты, кнопки и картинка лежат в одном YAML-файле, так что меню можно поменять без программиста. Бот работает круглосуточно на моём сервере в Docker, есть 19 автотестов.</p>
+          <p class="stack">Python, aiogram 3, pydantic, Docker, pytest</p>
+          <p class="work__links">
+            <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Открыть бота ↗</a>
+            <a class="under" href="https://github.com/qyvrex/case_portfolio" target="_blank" rel="noopener">Код на GitHub ↗</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="work">
+        <p class="work__meta">Сайт · 2026</p>
+        <div>
+          <h3>Этот сайт</h3>
+          <p>Одна страница на HTML и CSS, без фреймворков и шаблонов. Живёт на GitHub Pages и быстро грузится даже на слабом интернете.</p>
+          <p class="stack">HTML, CSS, GitHub Pages</p>
+          <p class="work__links">
+            <a class="under" href="https://github.com/qyvrex/qyvrex.github.io" target="_blank" rel="noopener">Код на GitHub ↗</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="block wrap" id="how">
+      <h2>Как работаем</h2>
+      <div class="how">
+        <p>Сначала вы&nbsp;пишете, что нужно, хоть парой фраз. Я&nbsp;задаю вопросы, и&nbsp;мы договариваемся, что именно будет в&nbsp;боте или на&nbsp;сайте: какие кнопки, экраны, тексты. Это до&nbsp;кода, чтобы потом ничего не&nbsp;переделывать.</p>
+        <p>Дальше я&nbsp;делаю и&nbsp;по ходу показываю, что получается. Правим вместе, пока не&nbsp;понравится. В&nbsp;конце запускаю, отдаю вам код и&nbsp;показываю, как самому менять тексты и&nbsp;цены.</p>
+        <p class="how__pay"><b>Оплата:</b> криптой (USDT) или на&nbsp;карту банка РБ.</p>
       </div>
     </section>
 
-    <section class="section" id="services">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">Услуги</p>
-          <h2>Что могу сделать для&nbsp;вас</h2>
-        </header>
-        <div class="cards">
-          <article class="card reveal">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg></span>
-            <h3>Бот-магазин</h3>
-            <p>Магазин прямо в Telegram, без сайта и приложения.</p>
-            <ul>
-              <li>Каталог с категориями и карточками</li>
-              <li>Корзина и оформление заказа</li>
-              <li>Уведомление продавцу о каждом заказе</li>
-              <li>Онлайн-оплата: карты, ЕРИП, Telegram Stars или крипта</li>
-            </ul>
-          </article>
-          <article class="card reveal">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
-            <h3>Бот для заявок и записи</h3>
-            <p>Принимает заявки, пока вы заняты делом.</p>
-            <ul>
-              <li>Меню услуг с ценами</li>
-              <li>Пошаговая анкета: имя, телефон, время</li>
-              <li>Заявка сразу приходит менеджеру</li>
-              <li>Рассылки по клиентам</li>
-            </ul>
-          </article>
-          <article class="card reveal">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5"/></svg></span>
-            <h3>Бот-визитка</h3>
-            <p>Рассказывает о вас и собирает сообщения клиентов.</p>
-            <ul>
-              <li>Разделы «Обо мне», «Услуги», «Проекты»</li>
-              <li>Кнопка «Написать мне» с пересылкой вам</li>
-              <li>Тексты меняются в одном файле</li>
-            </ul>
-          </article>
-          <article class="card reveal">
-            <span class="card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6"/><circle cx="8.8" cy="6.5" r=".6"/><path d="M7 13h6M7 16h10"/></svg></span>
-            <h3>Сайт или лендинг</h3>
-            <p>Одностраничный сайт, который приводит клиентов.</p>
-            <ul>
-              <li>Аккуратная вёрстка под телефон и компьютер</li>
-              <li>Кнопки и заявки ведут прямо в Telegram</li>
-              <li>Можно связать с ботом</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="projects">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">Проекты</p>
-          <h2>Что уже сделано</h2>
-        </header>
-
-        <article class="case reveal">
-          <a class="case__media" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">
-            <img src="assets/case-bot.jpg" width="1200" height="900" loading="lazy"
-                 alt="Обложка кейса: бот-портфолио в Telegram с меню и уведомлением о новой заявке">
-          </a>
-          <div class="case__body">
-            <p class="case__tag">Telegram-бот</p>
-            <h3>Бот-портфолио с заявками в Telegram</h3>
-            <p>Бот-визитка с разделами «Обо мне», «Услуги», «Проекты» и формой «Написать мне». Сообщения клиентов сразу пересылаются владельцу с именем и @username.</p>
-            <ul class="checks">
-              <li>Меню, тексты и баннер в одном YAML-файле</li>
-              <li>Модульная архитектура: новая функция = новый файл</li>
-              <li>Работает 24/7 на VPS в Docker, 19 автотестов на pytest</li>
-            </ul>
-            <ul class="chips" aria-label="Стек">
-              <li>Python</li><li>aiogram 3</li><li>pydantic</li><li>Docker</li><li>pytest</li><li>VPS</li>
-            </ul>
-            <div class="case__links">
-              <a class="btn btn--small" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Открыть бота</a>
-              <a class="link" href="https://github.com/qyvrex/case_portfolio" target="_blank" rel="noopener">Код на GitHub →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="case case--small reveal">
-          <div class="case__body">
-            <p class="case__tag">Сайт</p>
-            <h3>Этот сайт</h3>
-            <p>Лендинг-портфолио: адаптивная вёрстка без фреймворков, анимации с учётом настроек доступности, хостинг на GitHub Pages.</p>
-            <ul class="chips" aria-label="Стек"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>GitHub Pages</li></ul>
-          </div>
-          <a class="link" href="https://github.com/qyvrex/qyvrex.github.io" target="_blank" rel="noopener">Код на GitHub →</a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="process">
-      <div class="container">
-        <header class="section__head reveal">
-          <p class="eyebrow">Как работаю</p>
-          <h2>Четыре понятных шага</h2>
-        </header>
-        <ol class="steps">
-          <li class="reveal"><span>01</span><h3>Обсуждаем задачу</h3><p>Что за бизнес, что должен уметь бот или сайт, какие сроки.</p></li>
-          <li class="reveal"><span>02</span><h3>Согласуем структуру</h3><p>Меню, кнопки, экраны и тексты. До кода, чтобы не переделывать.</p></li>
-          <li class="reveal"><span>03</span><h3>Делаю и тестируем</h3><p>Показываю промежуточный результат, правим вместе, запускаю.</p></li>
-          <li class="reveal"><span>04</span><h3>Передаю проект</h3><p>Код ваш. Показываю, как самому менять тексты и цены.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container">
-        <div class="cta reveal">
-          <div>
-            <p class="eyebrow">Контакты</p>
-            <h2>Есть задача? Напишите</h2>
-            <p class="lead">Опишите в двух словах, что нужно. Отвечу и подскажу, как лучше сделать.</p>
-            <p class="lead">Оплата: криптой (USDT) или на карту банка РБ.</p>
-          </div>
-          <div class="cta__actions">
-            <a class="btn btn--big" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5 2.9 11.7c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.6.1 1.8-.7L23 5.8c.2-1-.7-1.7-1.5-1.3Z" fill="currentColor"/></svg>
-              Написать в Telegram
-            </a>
-            <a class="link" href="https://github.com/qyvrex" target="_blank" rel="noopener">GitHub: qyvrex →</a>
-          </div>
-        </div>
-      </div>
+    <section class="contact wrap">
+      <h2>Есть задача? Напишите, обсудим.</h2>
+      <p>Можно коротко: что за&nbsp;бизнес и&nbsp;что должен уметь бот или сайт. Отвечу и&nbsp;подскажу, как лучше сделать.</p>
+      <a class="btn btn--big" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Написать в Telegram</a>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
-      <span>© <span id="year">2026</span> Тимофей</span>
-      <a href="#top">Наверх ↑</a>
-    </div>
+  <footer class="foot wrap">
+    <span>© <span id="year">2026</span> Тимофей</span>
+    <a class="under" href="https://github.com/qyvrex" target="_blank" rel="noopener">github.com/qyvrex</a>
   </footer>
 
   <script src="script.js" defer></script>
