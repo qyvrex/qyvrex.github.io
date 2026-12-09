@@ -1,0 +1,80 @@
+:root {
+  --bg: var(--tg-theme-bg-color, #ffffff);
+  --bg-2: var(--tg-theme-secondary-bg-color, #f2f2f6);
+  --text: var(--tg-theme-text-color, #141414);
+  --hint: var(--tg-theme-hint-color, #8c8c93);
+  --accent: var(--tg-theme-button-color, #a87a2c);
+  --accent-text: var(--tg-theme-button-text-color, #ffffff);
+  --line: color-mix(in srgb, var(--hint) 22%, transparent);
+  --radius: 14px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-2); color: var(--text);
+  min-height: 100vh; padding-bottom: 96px;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+h2 { font-size: 20px; margin: 4px 0 14px; letter-spacing: -.01em; }
+
+.head { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; background: var(--bg); }
+.head p { margin: 0; }
+.head__shop { font-weight: 600; }
+.head__step { font-size: 13px; color: var(--hint); }
+.back { font-size: 30px; line-height: 1; padding: 0 6px 4px 0; color: var(--accent); }
+.bar { height: 3px; background: var(--line); }
+.bar i { display: block; height: 100%; width: 25%; background: var(--accent); transition: width .25s; }
+
+main { padding: 16px; }
+.list { background: var(--bg); border-radius: var(--radius); overflow: hidden; }
+.row {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  padding: 13px 14px; border-bottom: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 0; }
+.row:active { background: var(--bg-2); }
+.row__main { flex: 1; min-width: 0; }
+.row__title { display: block; font-weight: 500; }
+.row__sub { display: block; font-size: 14px; color: var(--hint); }
+.row__price { font-weight: 600; white-space: nowrap; }
+.row.is-on { box-shadow: inset 3px 0 0 var(--accent); }
+.ava {
+  flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg)); color: var(--accent); font-weight: 600;
+}
+
+.days { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 16px; padding: 0 16px 4px; scrollbar-width: none; }
+.days::-webkit-scrollbar { display: none; }
+.day {
+  flex: none; width: 58px; padding: 8px 0; border-radius: 12px; background: var(--bg); text-align: center;
+}
+.day b { display: block; font-size: 18px; }
+.day small { font-size: 12px; color: var(--hint); }
+.day.is-on { background: var(--accent); color: var(--accent-text); }
+.day.is-on small { color: inherit; opacity: .8; }
+.day:disabled { opacity: .35; }
+.times { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.time { padding: 10px 0; border-radius: 10px; background: var(--bg); font-weight: 500; }
+.time.is-on { background: var(--accent); color: var(--accent-text); }
+.empty { padding: 28px 16px; text-align: center; color: var(--hint); background: var(--bg); border-radius: var(--radius); }
+
+.card { background: var(--bg); border-radius: var(--radius); padding: 14px; margin-bottom: 16px; }
+.card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; }
+.card dt { color: var(--hint); }
+.card dd { margin: 0; text-align: right; font-weight: 500; }
+label { display: block; font-size: 14px; color: var(--hint); margin: 0 0 6px 4px; }
+input {
+  width: 100%; margin-bottom: 14px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--text); font: inherit; outline: none;
+}
+input:focus { border-color: var(--accent); }
+.note { font-size: 13px; color: var(--hint); margin: -6px 4px 0; }
+
+.done { text-align: center; padding: 40px 12px; }
+.done__icon { font-size: 54px; }
+.done p { color: var(--hint); }
+
+.foot { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
+.cta { width: 100%; padding: 15px; border-radius: 12px; background: var(--accent); color: var(--accent-text); font-weight: 600; }
+.cta:disabled { opacity: .45; }
