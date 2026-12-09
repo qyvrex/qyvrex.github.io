@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кейс: бот записи в барбершоп с Mini App — qyvrex</title>
+  <meta name="description" content="Telegram-бот записи для барбершопа: Mini App со свободным временем, напоминания, админка со статистикой и рассылкой, лендинг. Python, aiogram 3.">
+  <meta name="theme-color" content="#f5f2ea">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Кейс: бот записи в барбершоп с Mini App">
+  <meta property="og:description" content="Запись за 30 секунд, напоминания, админка со статистикой и рассылкой.">
+  <meta property="og:image" content="https://qyvrex.github.io/cases/barber/img/cover.jpg">
+  <meta property="og:url" content="https://qyvrex.github.io/cases/barber/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="name" href="../../">qyvrex</a>
+      <nav class="top__links" aria-label="Разделы">
+        <a href="../../#work">← Все работы</a>
+        <a href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Telegram ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="case-head wrap">
+        <p class="case-meta">Кейс · Telegram-бот + Mini App + сайт · 2026</p>
+        <h1>Бот записи в&nbsp;барбершоп: свободное время, напоминания и&nbsp;админка в&nbsp;Telegram</h1>
+        <p class="hero__lead">Клиент записывается к&nbsp;мастеру за&nbsp;полминуты, без звонков и&nbsp;переписки. Бот напоминает о&nbsp;визите, а&nbsp;владелец видит записи, выручку и&nbsp;загрузку мастеров прямо в&nbsp;Telegram.</p>
+        <div class="hero__actions">
+          <a class="btn" href="https://t.me/qqcrlv_bot" target="_blank" rel="noopener">Открыть бота</a>
+          <a class="under" href="../../barber/">Лендинг с демо записи ↗</a>
+          <a class="under" href="https://github.com/qyvrex/barber-bot" target="_blank" rel="noopener">Код на GitHub ↗</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Срок</dt><dd>7 дней</dd></div>
+          <div><dt>Что внутри</dt><dd>бот, Mini App, админка, лендинг</dd></div>
+          <div><dt>Стек</dt><dd>Python, aiogram 3, SQLite, Docker</dd></div>
+        </dl>
+      </header>
+
+      <figure class="wrap shot-wide">
+        <img src="img/cover.jpg" width="1600" height="1200" alt="Обложка кейса: заголовок «Запись в барбершоп через Telegram» и два экрана Mini App">
+      </figure>
+
+      <section class="block wrap">
+        <h2>Задача</h2>
+        <div class="prose">
+          <p>Салоны и&nbsp;барбершопы часто записывают клиентов по&nbsp;телефону и&nbsp;в&nbsp;личке. Администратор отвечает не&nbsp;сразу, клиент уходит к&nbsp;конкурентам, кто-то забывает о&nbsp;визите, и&nbsp;окно в&nbsp;расписании пропадает.</p>
+          <p>Нужна была запись, которая работает сама: клиент видит свободное время и&nbsp;записывается без переписки, бот напоминает о&nbsp;визите, а&nbsp;владелец видит все записи в&nbsp;одном месте.</p>
+          <p class="aside">Проект сделан как демо для выдуманного барбершопа «Лезвие», но&nbsp;всё работает по-настоящему: можно записаться, получить напоминание и&nbsp;открыть админку.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2>Как записывается клиент</h2>
+        <div class="prose">
+          <p>Кнопка «📅 Записаться» открывает Mini App прямо внутри Telegram. Четыре шага, видно только свободные окна. Экран подстраивается под светлую и&nbsp;тёмную тему Telegram.</p>
+        </div>
+        <ol class="screens">
+          <li><img src="img/miniapp-1.jpg" width="780" height="1688" loading="lazy" alt="Шаг 1: список услуг с ценой и длительностью"><span>1. Услуга с&nbsp;ценой и&nbsp;длительностью</span></li>
+          <li><img src="img/miniapp-2.jpg" width="780" height="1688" loading="lazy" alt="Шаг 2: выбор мастера или «любой мастер»"><span>2. Мастер или «любой свободный»</span></li>
+          <li><img src="img/miniapp-3.jpg" width="780" height="1688" loading="lazy" alt="Шаг 3: выбор дня и свободного времени"><span>3. День и&nbsp;свободное время</span></li>
+          <li><img src="img/miniapp-4.jpg" width="780" height="1688" loading="lazy" alt="Шаг 4: проверка записи, имя и телефон"><span>4. Проверка, имя и&nbsp;телефон</span></li>
+          <li><img src="img/miniapp-5.jpg" width="780" height="1688" loading="lazy" alt="Запись подтверждена"><span>Готово</span></li>
+        </ol>
+        <ul class="rows">
+          <li><h3>Подтверждение и&nbsp;напоминания</h3><p>Сразу после записи бот присылает детали визита, а&nbsp;потом напоминает за&nbsp;сутки и&nbsp;за&nbsp;2&nbsp;часа. О&nbsp;том, что человек только что выбрал сам, бот лишний раз не&nbsp;напоминает.</p></li>
+          <li><h3>Мои записи</h3><p>Список ближайших визитов и&nbsp;отмена в&nbsp;один тап. Освободившееся время сразу становится доступным другим клиентам.</p></li>
+        </ul>
+      </section>
+
+      <section class="block wrap">
+        <h2>Что видит владелец</h2>
+        <ul class="rows">
+          <li><h3>Уведомления</h3><p>О&nbsp;каждой новой записи и&nbsp;отмене: услуга, мастер, время, имя, @username и&nbsp;телефон клиента.</p></li>
+          <li><h3>Записи</h3><p>Команда <b>/admin</b>: записи на&nbsp;сегодня, завтра и&nbsp;неделю с&nbsp;суммой выручки. Любую можно отменить, клиенту придёт уведомление.</p></li>
+          <li><h3>Статистика</h3><p>Записи на&nbsp;неделю вперёд и&nbsp;за&nbsp;30&nbsp;дней, выручка, число клиентов и&nbsp;загрузка каждого мастера.</p></li>
+          <li><h3>Рассылка</h3><p>Акция или новость всем клиентам бота, с&nbsp;предпросмотром перед отправкой.</p></li>
+          <li><h3>Настройки без программиста</h3><p>Услуги, цены, мастера и&nbsp;часы работы лежат в&nbsp;одном понятном файле.</p></li>
+          <li><h3>Демо-режим</h3><p>Любой может открыть <b>/admin</b> и&nbsp;посмотреть админку изнутри. Гость видит только свои записи, а&nbsp;рассылка приходит только ему, так что чужие данные никому не&nbsp;видны.</p></li>
+        </ul>
+      </section>
+
+      <section class="block wrap">
+        <h2>Лендинг</h2>
+        <div class="prose">
+          <p>Одностраничный сайт барбершопа: цены, мастера, контакты. Запись можно пройти прямо на&nbsp;странице, а&nbsp;кнопки ведут в&nbsp;бота. Нормально выглядит на&nbsp;телефоне.</p>
+        </div>
+        <figure class="shot-wide">
+          <a href="../../barber/"><img src="img/landing.jpg" width="1600" height="1000" loading="lazy" alt="Первый экран лендинга барбершопа «Лезвие»"></a>
+        </figure>
+      </section>
+
+      <section class="block wrap">
+        <h2>Под капотом</h2>
+        <ul class="rows">
+          <li><h3>Защита от&nbsp;накладок</h3><p>Перед сохранением бот заново проверяет, что время свободно: два клиента не&nbsp;займут одно окно. Нельзя записаться в&nbsp;прошлое, в&nbsp;выходной или к&nbsp;мастеру, который не&nbsp;делает эту услугу.</p></li>
+          <li><h3>Mini App без своего сервера</h3><p>Страница записи лежит на&nbsp;GitHub Pages. Бот передаёт в&nbsp;неё свободное время, а&nbsp;выбор возвращается обратно в&nbsp;бота. Не&nbsp;нужен домен, HTTPS и&nbsp;отдельный бэкенд.</p></li>
+          <li><h3>Надёжность</h3><p>25 автотестов, включая прогон сообщений через собранного бота. Работает 24/7 на&nbsp;VPS в&nbsp;Docker, база записей переживает обновления.</p></li>
+        </ul>
+        <p class="stack stack--case">Python 3.13 · aiogram 3 · Telegram Mini App (HTML, CSS, JS) · SQLite · pydantic · Docker · pytest · GitHub Pages</p>
+      </section>
+
+      <section class="block wrap">
+        <h2>Результат</h2>
+        <div class="prose">
+          <p>Запись без звонков: от&nbsp;открытия бота до&nbsp;подтверждения около 30&nbsp;секунд. Напоминания снижают неявки, отмена в&nbsp;один тап освобождает окно для других. Владелец ведёт расписание прямо в&nbsp;Telegram, без отдельной CRM.</p>
+          <p>То же решение подходит салону красоты, мастеру маникюра, автосервису, репетитору или фотостудии: меняются только услуги и&nbsp;оформление.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="contact wrap">
+      <h2>Нужен такой&nbsp;же бот или сайт?</h2>
+      <p>Напишите, что за&nbsp;бизнес и&nbsp;как вы&nbsp;сейчас записываете клиентов. Подскажу, как это автоматизировать. Оплата: криптой (USDT) или на&nbsp;карту банка РБ.</p>
+      <a class="btn btn--big" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Написать в Telegram</a>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© <span id="year">2026</span> qyvrex</span>
+    <a class="under" href="../../">← На главную</a>
+  </footer>
+  <script src="../../script.js" defer></script>
+</body>
+</html>
