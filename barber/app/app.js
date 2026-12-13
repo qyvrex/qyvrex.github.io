@@ -1,11 +1,19 @@
-// Mini App записи. Данные (услуги, мастера, занятое время) бот передаёт в ссылке ?d=...
-// Без них страница работает в демо-режиме — так её можно показать на сайте.
+// Запись в барбершоп. Три режима:
+//  • Mini App в Telegram: данные бот передаёт в ссылке ?d=..., выбор уходит обратно через sendData;
+//  • сайт (?site=1): свободное время и запись идут через API бота, клиенту Telegram не нужен;
+//  • демо: если данных нет или API недоступен, всё работает на выдуманном расписании.
 (() => {
   "use strict";
 
   const tg = window.Telegram && window.Telegram.WebApp;
   const inTelegram = Boolean(tg && tg.platform && tg.platform !== "unknown");
   const WD = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"];
+  const params = new URLSearchParams(location.search);
+  const API = location.hostname === "127.0.0.1"
+    ? "http://127.0.0.1:8080/api"                 // локальная проверка
+    : "https://104-245-245-147.sslip.io:8443/api"; // бот на VPS, HTTPS через Caddy
+  const siteMode = !inTelegram && params.get("site") === "1";
+  const PHONE_RE = /^\+?[\d\s\-()]{7,20}$/;
   const MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"];
 
   // ---------- данные ----------
@@ -38,10 +46,20 @@
     };
   }
 
-  function load() {
-    const raw = new URLSearchParams(location.search).get("d");
+  async function fetchSlots() {
+    const resp = await fetch(`${API}/slots`, { cache: "no-store" });
+    const body = await resp.json();
+    if (!body.ok) throw new Error(body.error);
+    return { ...body.data, live: true };
+  }
+
+  async function load() {
+    const raw = params.get("d");
     if (raw) {
       try { return decode(raw); } catch (e) { console.error("Bad payload", e); }
+    }
+    if (siteMode) {
+      try { return await fetchSlots(); } catch (e) { console.warn("API недоступен, показываю демо", e); }
     }
     return demoData();
   }
@@ -83,11 +101,13 @@
   }
 
   // ---------- состояние ----------
-  const D = load();
+  let D = null;
   const service = (id) => D.services.find((s) => s[0] === id);
   const master = (id) => D.masters.find((m) => m[0] === id);
   const mastersFor = (sid) => D.masters.filter((m) => !m[3] || m[3].includes(sid));
-  const state = { step: 1, service: null, master: null, anyMaster: false, day: null, time: null, name: D.user || "", phone: "" };
+  const state = { step: 1, service: null, master: null, anyMaster: false, day: null, time: null, name: "", phone: "",
+                  sending: false, error: "", result: null };
+  const live = () => Boolean(D && D.live); // запись по-настоящему уходит в бота через API
 
   function startsFor(day) {
     const dur = service(state.service)[3];
@@ -109,7 +129,7 @@
   const screen = $("screen");
 
   function render() {
-    $("shop").textContent = `Барбершоп «${D.shop}»` + (D.demo ? " · демо" : "");
+    $("shop").textContent = `Барбершоп «${D.shop}»` + (D.demo ? " · демо" : live() ? " · онлайн-запись" : "");
     $("step").textContent = state.step <= 4 ? `Шаг ${state.step} из 4` : "Готово";
     $("progress").style.width = `${Math.min(state.step, 4) * 25}%`;
     [null, renderServices, renderMasters, renderTime, renderConfirm, renderDone][state.step]();
@@ -177,29 +197,45 @@
       </dl></div>
       <label for="name">Как к вам обращаться</label>
       <input id="name" autocomplete="given-name" maxlength="64" value="${esc(state.name)}" placeholder="Имя">
-      <label for="phone">Телефон, если удобно созвониться</label>
-      <input id="phone" type="tel" autocomplete="tel" maxlength="20" value="${esc(state.phone)}" placeholder="+7 900 000-00-00">
-      <p class="note">Необязательно. Напоминание всё равно придёт в Telegram.</p>`;
+      <label for="phone">${live() ? "Телефон" : "Телефон, если удобно созвониться"}</label>
+      <input id="phone" type="tel" autocomplete="tel" maxlength="20" value="${esc(state.phone)}" placeholder="+375 29 000-00-00">
+      <p class="note">${live() ? "Позвоним, только если что-то изменится." : "Необязательно. Напоминание всё равно придёт в Telegram."}</p>
+      <input id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      ${state.error ? `<p class="err" role="alert">${esc(state.error)}</p>` : ""}`;
     $("name").oninput = (e) => { state.name = e.target.value; syncButtons(); };
-    $("phone").oninput = (e) => { state.phone = e.target.value; };
+    $("phone").oninput = (e) => { state.phone = e.target.value; syncButtons(); };
   }
 
   function renderDone() {
+    const r = state.result;
     const [, title] = service(state.service);
+    const what = r ? `${esc(r.service)}, ${esc(r.when)}. Мастер: ${esc(r.master)}.`
+                   : `${esc(title)}, ${esc(dayLabel(state.day, shopNow(D.tz).date))} в ${hhmm(state.time)}.`;
+    const extra = r
+      ? `<p>Запись #${r.id} уже у мастера. Хотите напоминание за день и за 2 часа?</p>
+         <a class="cta cta--tg" href="${esc(r.telegram)}" target="_blank" rel="noopener">🔔 Напоминать в Telegram</a>`
+      : `<p>Это демо. В Telegram запись придёт в бота, а мастеру — уведомление.</p>`;
     screen.innerHTML = `<div class="done"><div class="done__icon">✅</div><h2>Вы записаны!</h2>
-      <p>${esc(title)}, ${esc(dayLabel(state.day, shopNow(D.tz).date))} в ${hhmm(state.time)}.</p>
-      <p>Это демо. В Telegram запись придёт в бота, а мастеру — уведомление.</p>
-      <button class="cta" id="again" type="button" style="margin-top:12px">Пройти ещё раз</button></div>`;
-    $("again").onclick = () => { Object.assign(state, { service: null, master: null, anyMaster: false, day: null, time: null }); go(1); };
+      <p>${what}</p>${extra}
+      <button class="cta cta--ghost" id="again" type="button">${r ? "Записаться ещё" : "Пройти ещё раз"}</button></div>`;
+    $("again").onclick = async () => {
+      Object.assign(state, { service: null, master: null, anyMaster: false, day: null, time: null, result: null, error: "" });
+      if (live()) await refresh();
+      go(1);
+    };
   }
 
   // ---------- кнопки ----------
   function ctaText() {
     if (state.step !== 4) return null;
-    return `Записаться · ${service(state.service)[2]} ₽`;
+    return state.sending ? "Записываю…" : `Записаться · ${service(state.service)[2]} ₽`;
+  }
+  function canSubmit() {
+    if (state.sending || !state.name.trim()) return false;
+    return !live() || PHONE_RE.test(state.phone.trim());
   }
   function syncButtons() {
-    const text = ctaText(), ok = state.name.trim().length > 0;
+    const text = ctaText(), ok = canSubmit();
     if (inTelegram) {
       state.step > 1 && state.step < 5 ? tg.BackButton.show() : tg.BackButton.hide();
       if (text) { tg.MainButton.setText(text); tg.MainButton.show(); ok ? tg.MainButton.enable() : tg.MainButton.disable(); }
@@ -211,13 +247,34 @@
     if (text) { $("cta").textContent = text; $("cta").disabled = !ok; }
   }
 
-  function submit() {
-    if (!state.name.trim()) return;
+  async function refresh() {
+    try { D = await fetchSlots(); } catch (e) { console.warn("Не удалось обновить расписание", e); }
+  }
+
+  async function submit() {
+    if (!canSubmit()) return;
     const masterId = resolveMaster();
     if (!masterId) { alert("Это время только что заняли, выберите другое"); go(3); return; }
     const data = { s: state.service, m: masterId, d: state.day, t: hhmm(state.time), n: state.name.trim(), p: state.phone.trim() };
     if (inTelegram && !D.demo) { tg.sendData(JSON.stringify(data)); return; } // Telegram закроет окно и передаст данные боту
-    go(5);
+    if (!live()) { go(5); return; }
+
+    state.sending = true; state.error = ""; syncButtons();
+    try {
+      const resp = await fetch(`${API}/book`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, w: ($("website") || {}).value || "" }),
+      });
+      const body = await resp.json();
+      if (body.ok) { state.result = body.data; go(5); return; }
+      state.error = body.error || "Не получилось записаться. Попробуйте ещё раз.";
+      if (resp.status === 409) { await refresh(); state.time = null; alert(state.error); state.error = ""; go(3); return; }
+    } catch (e) {
+      state.error = "Нет связи с барбершопом. Проверьте интернет и попробуйте ещё раз.";
+    } finally {
+      state.sending = false;
+    }
+    render();
   }
 
   function go(step) { state.step = step; render(); }
@@ -230,5 +287,5 @@
     tg.BackButton.onClick(back);
     tg.MainButton.onClick(submit);
   }
-  render();
+  load().then((data) => { D = data; state.name = D.user || ""; render(); });
 })();

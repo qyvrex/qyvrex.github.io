@@ -23,17 +23,17 @@
       <a href="#team">Мастера</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn--small js-book" href="#demo">Записаться</a>
+    <a class="btn btn--small" href="#demo">Записаться</a>
   </header>
 
   <main>
     <section class="hero wrap">
       <p class="hero__kicker">Барбершоп · ул. Примерная, 12</p>
       <h1>Стрижём<br>аккуратно.<br><span>Записываем быстро.</span></h1>
-      <p class="hero__lead">Мужские стрижки, фейд, борода и бритьё опасной бритвой. Запись в&nbsp;Telegram за&nbsp;полминуты, без звонков и ожидания ответа.</p>
+      <p class="hero__lead">Мужские стрижки, фейд, борода и бритьё опасной бритвой. Запись прямо на&nbsp;сайте или в&nbsp;Telegram за&nbsp;полминуты, без звонков и ожидания ответа.</p>
       <div class="hero__actions">
-        <a class="btn js-book" href="#demo">Записаться в Telegram</a>
-        <a class="link" href="#prices">Смотреть цены</a>
+        <a class="btn" href="#demo">Записаться онлайн</a>
+        <a class="link js-book" href="#demo">или в Telegram →</a>
       </div>
       <ul class="hero__facts">
         <li><b>10:00–21:00</b>без выходных</li>
@@ -66,17 +66,17 @@
     <section class="block demo wrap" id="demo">
       <div class="demo__text">
         <h2>Запись за 30 секунд</h2>
-        <p>Попробуйте прямо здесь: это тот же экран, что открывается в Telegram-боте.</p>
+        <p>Записывайтесь прямо здесь, Telegram не нужен. Время настоящее: расписание общее с ботом, поэтому два клиента не попадут на одно окно.</p>
         <ol class="how">
           <li>Выбираете услугу, мастера и свободное время</li>
-          <li>Бот подтверждает запись и напоминает за день и за 2 часа</li>
-          <li>Мастер сразу получает уведомление, а отменить можно в один тап</li>
+          <li>Оставляете имя и телефон, мастер сразу получает уведомление</li>
+          <li>Если хотите, подключаете напоминания в Telegram за день и за 2 часа</li>
         </ol>
         <p class="demo__admin">Для владельца в боте есть админка: записи на день и неделю, отмена, статистика и рассылка клиентам.</p>
         <a class="btn js-book" href="#demo">Открыть бота в Telegram</a>
       </div>
       <div class="phone">
-        <iframe src="app/" title="Демо записи в барбершоп" loading="lazy"></iframe>
+        <iframe src="app/?site=1" title="Онлайн-запись в барбершоп"></iframe>
       </div>
     </section>
 
@@ -96,7 +96,7 @@
   </footer>
 
   <script>
-    // Ссылка на бота задаётся в одном месте. Пока бота нет, кнопки ведут к демо на странице.
+    // Ссылка на бота задаётся в одном месте. Без неё кнопки ведут к записи на странице.
     const BOT_URL = "https://t.me/qqcrlv_bot";
     if (BOT_URL) document.querySelectorAll(".js-book").forEach((a) => { a.href = BOT_URL; a.target = "_blank"; a.rel = "noopener"; });
   </script>
