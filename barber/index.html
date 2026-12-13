@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <div class="demo-bar">Это демо-проект. Барбершоп выдуман, а бот и запись работают по-настоящему. <a href="https://qyvrex.github.io/">Сделано qyvrex →</a></div>
@@ -23,7 +23,7 @@
       <a href="#team">Мастера</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a class="btn btn--small" href="#demo">Записаться</a>
+    <a class="btn btn--small" href="#book">Записаться</a>
   </header>
 
   <main>
@@ -32,7 +32,7 @@
       <h1>Стрижём<br>аккуратно.<br><span>Записываем быстро.</span></h1>
       <p class="hero__lead">Мужские стрижки, фейд, борода и бритьё опасной бритвой. Запись прямо на&nbsp;сайте или в&nbsp;Telegram за&nbsp;полминуты, без звонков и ожидания ответа.</p>
       <div class="hero__actions">
-        <a class="btn" href="#demo">Записаться онлайн</a>
+        <a class="btn" href="#book">Записаться онлайн</a>
         <a class="link js-book" href="#demo">или в Telegram →</a>
       </div>
       <ul class="hero__facts">
@@ -73,9 +73,9 @@
           <li>Если хотите, подключаете напоминания в Telegram за день и за 2 часа</li>
         </ol>
         <p class="demo__admin">Для владельца в боте есть админка: записи на день и неделю, отмена, статистика и рассылка клиентам.</p>
-        <a class="btn js-book" href="#demo">Открыть бота в Telegram</a>
+        <a class="link js-book" href="#book">Удобнее в Telegram? Откройте бота →</a>
       </div>
-      <div class="phone">
+      <div class="phone" id="book">
         <iframe src="app/?site=1" title="Онлайн-запись в барбершоп"></iframe>
       </div>
     </section>
