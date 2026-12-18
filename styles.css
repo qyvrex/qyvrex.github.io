@@ -164,3 +164,16 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
 }
 .nw { white-space: nowrap; }
+
+/* prices */
+.price { display: block; margin-top: 6px; font-size: 17px; font-weight: 600; color: var(--accent); }
+
+/* legal pages */
+.doc { max-width: 46em; padding: clamp(40px, 6vw, 72px) 0; }
+.doc h1 { font-size: clamp(30px, 4vw, 44px); margin-bottom: 8px; }
+.doc__date { color: var(--muted); margin-bottom: 28px; }
+.doc h2 { font-size: 22px; margin: 32px 0 12px; }
+.doc p + p { margin-top: 10px; }
+.doc ul { margin: 10px 0 10px 1.2em; }
+.doc li + li { margin-top: 6px; }
+.foot__links { display: flex; flex-wrap: wrap; gap: 8px 20px; }

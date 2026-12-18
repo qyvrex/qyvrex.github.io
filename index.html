@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -72,21 +72,22 @@
 
     <section class="block wrap" id="services">
       <h2>Что делаю</h2>
+      <p class="note">Цены стартовые: точную сумму и срок называю после обсуждения задачи, до оплаты.</p>
       <ul class="rows">
         <li>
-          <h3>Бот-магазин</h3>
+          <h3>Бот-магазин<span class="price">от 25 000 ₽</span></h3>
           <p>Магазин прямо в Telegram, без сайта и приложения. Каталог, корзина, заказ приходит вам в личку. Оплату подключу ту, что удобна вам: карты, ЕРИП, Telegram Stars или крипта.</p>
         </li>
         <li>
-          <h3>Бот для заявок и записи</h3>
+          <h3>Бот для заявок и записи<span class="price">от 15 000 ₽</span></h3>
           <p>Клиент выбирает услугу, оставляет имя, телефон и удобное время. Заявка сразу приходит вам, даже если вы в этот момент заняты. Можно делать рассылки по клиентам.</p>
         </li>
         <li>
-          <h3>Бот-визитка</h3>
+          <h3>Бот-визитка<span class="price">от 5 000 ₽</span></h3>
           <p>Рассказывает о вас и ваших услугах, принимает сообщения и пересылает их вам. Тексты потом меняете сами, в одном файле.</p>
         </li>
         <li>
-          <h3>Сайт или лендинг</h3>
+          <h3>Сайт или лендинг<span class="price">от 8 000 ₽</span></h3>
           <p>Одна страница про вашу услугу: цены, фото, как связаться. Нормально смотрится на телефоне, кнопки ведут в Telegram. Можно связать с ботом.</p>
         </li>
       </ul>
@@ -158,7 +159,12 @@
 
   <footer class="foot wrap">
     <span>© <span id="year">2026</span> qyvrex</span>
-    <a class="under" href="https://github.com/qyvrex" target="_blank" rel="noopener">github.com/qyvrex</a>
+    <span class="foot__links">
+      <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Поддержка: @port_qq_bot</a>
+      <a class="under" href="terms/">Пользовательское соглашение</a>
+      <a class="under" href="privacy/">Политика конфиденциальности</a>
+      <a class="under" href="https://github.com/qyvrex" target="_blank" rel="noopener">GitHub</a>
+    </span>
   </footer>
 
   <script src="script.js" defer></script>
