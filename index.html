@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -28,6 +28,7 @@
         <a href="#services">Что делаю</a>
         <a href="#work">Работы</a>
         <a href="#how">Как работаем</a>
+        <a href="#order">Заявка</a>
         <a href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Telegram ↗</a>
       </nav>
     </div>
@@ -150,10 +151,45 @@
       </div>
     </section>
 
-    <section class="contact wrap">
-      <h2>Есть задача? Напишите, обсудим.</h2>
-      <p>Можно коротко: что за&nbsp;бизнес и&nbsp;что должен уметь бот или сайт. Отвечу и&nbsp;подскажу, как лучше сделать.</p>
-      <a class="btn btn--big" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Написать в Telegram</a>
+    <section class="contact wrap" id="order">
+      <h2>Есть задача? Оставьте заявку.</h2>
+      <p>Можно коротко: что за&nbsp;бизнес и&nbsp;что должен уметь бот или сайт. Отвечу в&nbsp;течение дня и&nbsp;подскажу, как лучше сделать. Telegram для этого не&nbsp;нужен.</p>
+
+      <form class="order" id="order-form" novalidate>
+        <div class="order__row">
+          <label>Как к&nbsp;вам обращаться
+            <input name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Анна">
+          </label>
+          <label>Как с&nbsp;вами связаться
+            <input name="contact" required minlength="3" maxlength="100" placeholder="@username, телефон или e-mail">
+          </label>
+        </div>
+        <label>Что нужно
+          <select name="service" required>
+            <option value="shop">Бот-магазин, от&nbsp;25&nbsp;000&nbsp;₽</option>
+            <option value="leads" selected>Бот для заявок и&nbsp;записи, от&nbsp;15&nbsp;000&nbsp;₽</option>
+            <option value="card">Бот-визитка, от&nbsp;5&nbsp;000&nbsp;₽</option>
+            <option value="site">Сайт или лендинг, от&nbsp;8&nbsp;000&nbsp;₽</option>
+            <option value="other">Другое / пока не&nbsp;знаю</option>
+          </select>
+        </label>
+        <label>Задача
+          <textarea name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Например: барбершоп, нужен бот для записи к&nbsp;трём мастерам с&nbsp;напоминаниями"></textarea>
+        </label>
+        <!-- скрытое поле-ловушка для спам-ботов: человек его не видит -->
+        <input class="order__hp" name="w" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="order__error" id="order-error" role="alert" hidden></p>
+        <div class="order__actions">
+          <button class="btn btn--big" type="submit">Отправить заявку</button>
+          <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">или написать в&nbsp;Telegram</a>
+        </div>
+        <p class="order__legal">Нажимая «Отправить заявку», вы соглашаетесь с&nbsp;<a class="under" href="privacy/">политикой конфиденциальности</a> и&nbsp;<a class="under" href="terms/">пользовательским соглашением</a>.</p>
+      </form>
+
+      <div class="order__done" id="order-done" hidden>
+        <p class="order__done-title">✅ Заявка отправлена</p>
+        <p>Спасибо! Я&nbsp;свяжусь с&nbsp;вами по&nbsp;указанному контакту в&nbsp;течение дня.</p>
+      </div>
     </section>
   </main>
 
@@ -167,6 +203,6 @@
     </span>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>
