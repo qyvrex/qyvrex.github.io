@@ -11,8 +11,8 @@
 
 .prose { max-width: 40em; margin-bottom: 28px; }
 .prose p + p { margin-top: 14px; }
-.prose p { color: #3d3a33; }
-.aside { padding: 14px 18px; border-left: 3px solid var(--accent); background: #ece7db; border-radius: 0 10px 10px 0; }
+.prose p { color: var(--text); }
+.aside { padding: 14px 18px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; }
 
 .screens {
   display: grid; grid-auto-flow: column; grid-auto-columns: minmax(170px, 1fr); gap: 16px;

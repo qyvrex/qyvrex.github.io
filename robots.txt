@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pay/
+
+Sitemap: https://qyvrex.github.io/sitemap.xml

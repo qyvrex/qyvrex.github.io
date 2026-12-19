@@ -3,20 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://104-245-245-147.sslip.io:8443 http://127.0.0.1:8081; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>qyvrex — Telegram-боты и сайты на заказ</title>
-  <meta name="description" content="Делаю Telegram-ботов и простые сайты: бот-магазин, приём заявок, бот-визитка, лендинг. Python, aiogram 3.">
-  <meta name="theme-color" content="#f5f2ea">
+  <meta name="description" content="Telegram-боты для записи, заявок и продаж и простые сайты. Работающие проекты можно открыть и проверить, код на GitHub. Цены от 5 000 ₽.">
+  <link rel="canonical" href="https://qyvrex.github.io/">
+  <meta name="theme-color" content="#eef2ee">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="qyvrex — Telegram-боты и сайты на заказ">
-  <meta property="og:description" content="Бот-магазин, приём заявок, бот-визитка, лендинг. Python, aiogram 3.">
+  <meta property="og:description" content="Боты для записи, заявок и продаж и простые сайты. Работающие проекты можно открыть и проверить.">
   <meta property="og:image" content="https://qyvrex.github.io/assets/og.jpg">
   <meta property="og:url" content="https://qyvrex.github.io/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -25,11 +29,11 @@
     <div class="wrap top__inner">
       <a class="name" href="#top">qyvrex</a>
       <nav class="top__links" aria-label="Разделы">
-        <a href="#services">Что делаю</a>
         <a href="#work">Работы</a>
+        <a href="#prices">Цены</a>
         <a href="#how">Как работаем</a>
-        <a href="#order">Заявка</a>
-        <a href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Telegram ↗</a>
+        <a href="#faq">Вопросы</a>
+        <a class="btn btn--small" href="#order">Оставить заявку</a>
       </nav>
     </div>
   </header>
@@ -37,158 +41,222 @@
   <main id="main">
     <section class="hero wrap">
       <div class="hero__text">
-        <h1>Привет! Делаю <span class="nw">Telegram-ботов</span> и&nbsp;простые сайты.</h1>
-        <p class="hero__lead">Учусь и&nbsp;параллельно беру заказы: бот, который принимает заявки или продаёт товары, лендинг для вашей услуги. Пишу сам, на&nbsp;Python и&nbsp;чистом HTML, без конструкторов, и&nbsp;объясняю, как всё устроено.</p>
+        <h1>Telegram-боты и&nbsp;сайты, которые принимают заявки за&nbsp;вас</h1>
+        <p class="hero__lead">Делаю ботов для записи, заказов и&nbsp;продаж в&nbsp;Telegram и&nbsp;простые сайты к&nbsp;ним. Пишу сам на&nbsp;Python, без конструкторов, а&nbsp;код и&nbsp;доступы остаются у&nbsp;вас.</p>
         <div class="hero__actions">
-          <a class="btn" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Написать в Telegram</a>
-          <a class="under" href="#work">Посмотреть, что уже сделал</a>
+          <a class="btn btn--big" href="#order">Оставить заявку</a>
+          <a class="under" href="https://t.me/qqcrlv_bot" target="_blank" rel="noopener noreferrer">Попробовать демо-бота ↗</a>
         </div>
+        <ul class="proof">
+          <li>Два работающих проекта: их можно открыть и&nbsp;проверить прямо сейчас</li>
+          <li>Цену и&nbsp;срок называю до&nbsp;оплаты, остаток платите после запуска</li>
+          <li>Отвечаю на&nbsp;заявки в&nbsp;течение дня</li>
+        </ul>
       </div>
 
-      <figure class="chat">
-        <div class="chat__head" aria-hidden="true">
-          <span class="chat__ava">q</span>
-          <span><b>Портфолио qyvrex</b><small>бот</small></span>
-        </div>
-        <div class="chat__body" aria-hidden="true">
-          <div class="msg msg--in">
-            <b>Привет! 👋</b>
-            <p>Делаю <b>Telegram-ботов</b> и <b>сайты</b> на заказ: от визитки до магазина с корзиной и заявками.</p>
-            <p>Выбери раздел 👇</p>
-            <time>14:02</time>
+      <figure class="demo">
+        <div class="chat" aria-hidden="true">
+          <div class="chat__head">
+            <span class="chat__ava">Л</span>
+            <span><b>Барбершоп «Лезвие»</b><small>бот</small></span>
           </div>
-          <div class="keys">
-            <span>🙋 Обо мне</span><span>🧩 Услуги</span>
-            <span>💼 Проекты</span><span>📬 Контакты</span>
-            <span class="keys__wide">✉️ Написать мне</span>
-          </div>
-          <div class="msg msg--out">
-            Здравствуйте! Нужен бот для записи в барбершоп
-            <time>14:05 ✓✓</time>
+          <div class="chat__body">
+            <div class="msg msg--out d1">Здравствуйте! Хочу на&nbsp;стрижку в&nbsp;субботу<time>14:05 ✓✓</time></div>
+            <div class="msg msg--in d2">Свободно в&nbsp;субботу 👇<time>14:05</time></div>
+            <div class="keys d2"><span>11:00</span><span>12:30</span><span>15:00</span></div>
+            <div class="msg msg--out d3">12:30<time>14:06 ✓✓</time></div>
+            <div class="msg msg--in d4"><b>✅ Вы записаны</b><p>Суббота, 12:30, стрижка. Напомню за&nbsp;2&nbsp;часа.</p><time>14:06</time></div>
           </div>
         </div>
-        <figcaption>Так выглядит мой бот. Его можно <a href="https://t.me/port_qq_bot" target="_blank" rel="noopener">открыть и потыкать</a>.</figcaption>
+        <div class="ping d5" aria-hidden="true">
+          <span class="ping__app">Telegram, владельцу</span>
+          <b>🔔 Новая запись</b>
+          <span>Анна, стрижка, суббота 12:30</span>
+        </div>
+        <figcaption>Клиент записывается сам, а&nbsp;владелец сразу получает уведомление. Так работает <a class="under" href="https://t.me/qqcrlv_bot" target="_blank" rel="noopener noreferrer">мой демо-бот</a>.</figcaption>
       </figure>
     </section>
 
-    <section class="block wrap" id="services">
-      <h2>Что делаю</h2>
-      <p class="note">Цены стартовые: точную сумму и срок называю после обсуждения задачи, до оплаты.</p>
+    <section class="block wrap" id="work">
+      <div class="block__head">
+        <h2>Проверьте сами</h2>
+        <p>Отзывов у&nbsp;меня пока мало, поэтому всё открыто: ботов можно потыкать, на&nbsp;демо-сайте записаться, а&nbsp;код посмотреть на&nbsp;GitHub.</p>
+      </div>
+
+      <article class="case">
+        <div class="case__shots">
+          <img src="cases/barber/img/miniapp-1.jpg" width="780" height="1688" loading="lazy" alt="Mini App барбершопа: выбор услуги">
+          <img src="cases/barber/img/miniapp-2.jpg" width="780" height="1688" loading="lazy" alt="Mini App барбершопа: выбор мастера">
+          <img src="cases/barber/img/miniapp-3.jpg" width="780" height="1688" loading="lazy" alt="Mini App барбершопа: выбор времени">
+        </div>
+        <div class="case__text">
+          <p class="case__kind">Бот, Mini App и&nbsp;сайт, 2026</p>
+          <h3>Онлайн-запись в&nbsp;барбершоп</h3>
+          <p>Демо для выдуманного барбершопа «Лезвие», но&nbsp;всё работает по-настоящему. Клиент выбирает услугу, мастера и&nbsp;время, получает напоминания за&nbsp;сутки и&nbsp;за&nbsp;2&nbsp;часа, отменяет запись в&nbsp;один тап.</p>
+          <p>Владелец видит записи на&nbsp;день и&nbsp;неделю, выручку и&nbsp;статистику по&nbsp;мастерам, делает рассылку клиентам. Записаться можно и&nbsp;на&nbsp;сайте без Telegram: расписание общее, двойной записи не&nbsp;будет.</p>
+          <p class="stack">Python, aiogram 3, Telegram Mini App, SQLite, Docker, 36 автотестов</p>
+          <p class="case__links">
+            <a class="btn btn--ghost" href="https://t.me/qqcrlv_bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
+            <a class="under" href="barber/#book">Записаться на&nbsp;сайте</a>
+            <a class="under" href="cases/barber/">Подробный кейс</a>
+            <a class="under" href="https://github.com/qyvrex/barber-bot" target="_blank" rel="noopener noreferrer">Код ↗</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="case case--plain">
+        <div class="case__text">
+          <p class="case__kind">Telegram-бот и&nbsp;этот сайт, 2026</p>
+          <h3>Бот-портфолио с&nbsp;заявками и&nbsp;оплатой</h3>
+          <p>Рассказывает об&nbsp;услугах и&nbsp;ценах, принимает сообщения из&nbsp;Telegram и&nbsp;заявки с&nbsp;формы на&nbsp;этом сайте. Выставляет счета: клиент оплачивает по&nbsp;ссылке, и&nbsp;бот сам подтверждает оплату обеим сторонам.</p>
+          <p>Тексты и&nbsp;кнопки лежат в&nbsp;одном файле, поэтому меню меняется без программиста. Работает круглосуточно на&nbsp;сервере.</p>
+          <p class="stack">Python, aiogram 3, aiohttp, SQLite, Docker, 68 автотестов</p>
+          <p class="case__links">
+            <a class="btn btn--ghost" href="https://t.me/port_qq_bot" target="_blank" rel="noopener noreferrer">Открыть бота ↗</a>
+            <a class="under" href="https://github.com/qyvrex/case_portfolio" target="_blank" rel="noopener noreferrer">Код бота ↗</a>
+            <a class="under" href="https://github.com/qyvrex/qyvrex.github.io" target="_blank" rel="noopener noreferrer">Код сайта ↗</a>
+          </p>
+        </div>
+      </article>
+    </section>
+
+    <section class="block wrap" id="prices">
+      <div class="block__head">
+        <h2>Что делаю и&nbsp;сколько стоит</h2>
+        <p>Цены стартовые. Точную сумму и&nbsp;срок называю после обсуждения задачи, до&nbsp;оплаты, и&nbsp;потом они не&nbsp;меняются.</p>
+      </div>
       <ul class="rows">
         <li>
-          <h3>Бот-магазин<span class="price">от 25 000 ₽</span></h3>
-          <p>Магазин прямо в Telegram, без сайта и приложения. Каталог, корзина, заказ приходит вам в личку. Оплату подключу ту, что удобна вам: карты, ЕРИП, Telegram Stars или крипта.</p>
+          <h3>Бот для заявок и&nbsp;записи</h3>
+          <p class="price">от 15 000 ₽</p>
+          <p>Клиент выбирает услугу, оставляет имя, телефон и&nbsp;удобное время. Заявка сразу приходит вам, даже если вы&nbsp;заняты. Напоминания клиентам и&nbsp;рассылки.</p>
         </li>
         <li>
-          <h3>Бот для заявок и записи<span class="price">от 15 000 ₽</span></h3>
-          <p>Клиент выбирает услугу, оставляет имя, телефон и удобное время. Заявка сразу приходит вам, даже если вы в этот момент заняты. Можно делать рассылки по клиентам.</p>
+          <h3>Бот-магазин</h3>
+          <p class="price">от 25 000 ₽</p>
+          <p>Каталог, корзина и&nbsp;заказ прямо в&nbsp;Telegram, без отдельного приложения. Заказ приходит вам в&nbsp;личку. Подключу удобную оплату: карты, ЕРИП, Telegram Stars или крипта.</p>
         </li>
         <li>
-          <h3>Бот-визитка<span class="price">от 5 000 ₽</span></h3>
-          <p>Рассказывает о вас и ваших услугах, принимает сообщения и пересылает их вам. Тексты потом меняете сами, в одном файле.</p>
+          <h3>Сайт или лендинг</h3>
+          <p class="price">от 8 000 ₽</p>
+          <p>Страница про вашу услугу: цены, фото, как связаться, форма заявки. Быстро открывается на&nbsp;телефоне, можно связать с&nbsp;ботом.</p>
         </li>
         <li>
-          <h3>Сайт или лендинг<span class="price">от 8 000 ₽</span></h3>
-          <p>Одна страница про вашу услугу: цены, фото, как связаться. Нормально смотрится на телефоне, кнопки ведут в Telegram. Можно связать с ботом.</p>
+          <h3>Бот-визитка</h3>
+          <p class="price">от 5 000 ₽</p>
+          <p>Рассказывает о&nbsp;вас и&nbsp;услугах, принимает сообщения и&nbsp;пересылает их&nbsp;вам. Тексты потом меняете сами.</p>
         </li>
       </ul>
     </section>
 
-    <section class="block wrap" id="work">
-      <h2>Работы</h2>
-      <p class="note">Честно: я&nbsp;только начинаю, отзывов пока нет. Зато всё ниже можно открыть и&nbsp;посмотреть код.</p>
+    <section class="block wrap" id="how">
+      <div class="block__head">
+        <h2>Как работаем</h2>
+        <p>Сначала договариваемся, потом пишу код. Так ничего не&nbsp;приходится переделывать, а&nbsp;вы заранее знаете, что получите и&nbsp;за&nbsp;сколько.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Вы описываете задачу</h3>
+          <p>Хоть парой фраз, через форму ниже или в&nbsp;Telegram. Я&nbsp;задам вопросы и&nbsp;подскажу, как лучше.</p>
+        </li>
+        <li>
+          <h3>Фиксируем, что будет</h3>
+          <p>Экраны, кнопки, тексты, цена и&nbsp;срок. Записываю всё одним сообщением в&nbsp;чате, чтобы было на&nbsp;что опираться.</p>
+        </li>
+        <li>
+          <h3>Предоплата и&nbsp;работа</h3>
+          <p>Предоплата 30–50% по&nbsp;счёту из&nbsp;моего бота. По&nbsp;ходу показываю промежуточные версии, правим вместе.</p>
+        </li>
+        <li>
+          <h3>Запуск и&nbsp;остаток</h3>
+          <p>Запускаю, отдаю код и&nbsp;инструкцию. Остаток вы&nbsp;платите, когда всё проверили и&nbsp;оно работает.</p>
+        </li>
+      </ol>
 
-      <article class="work">
-        <p class="work__meta">Бот + Mini App + сайт · 2026</p>
-        <div>
-          <h3>Запись в барбершоп: Telegram и сайт</h3>
-          <p>Демо для выдуманного барбершопа «Лезвие», но всё работает по-настоящему. Клиент в&nbsp;боте выбирает услугу, мастера и свободное время в&nbsp;Mini App, получает напоминания за сутки и&nbsp;за 2&nbsp;часа и&nbsp;может отменить запись в&nbsp;один тап.</p>
-          <p>У&nbsp;владельца админка прямо в&nbsp;боте: записи на день и&nbsp;неделю с&nbsp;выручкой, отмена, статистика по&nbsp;мастерам и&nbsp;рассылка клиентам. Команду <b>/admin</b> можно открыть и&nbsp;посмотреть самому.</p>
-          <p>Записаться можно и&nbsp;на сайте, без Telegram: расписание общее с&nbsp;ботом, поэтому двойной записи не&nbsp;будет. Владельцу такая запись приходит в&nbsp;бот с&nbsp;пометкой «с&nbsp;сайта», а&nbsp;клиент одной кнопкой может подключить напоминания в&nbsp;Telegram.</p>
-          <p class="stack">Python, aiogram 3, aiohttp, Telegram Mini App, SQLite, Docker, Caddy, pytest</p>
-          <p class="work__links">
-            <a class="under" href="cases/barber/">Подробный кейс →</a>
-            <a class="under" href="https://t.me/qqcrlv_bot" target="_blank" rel="noopener">Открыть бота ↗</a>
-            <a class="under" href="barber/#book">Записаться на сайте ↗</a>
-            <a class="under" href="https://github.com/qyvrex/barber-bot" target="_blank" rel="noopener">Код на GitHub ↗</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="work">
-        <p class="work__meta">Telegram-бот · 2026</p>
-        <div>
-          <h3>Бот-портфолио с заявками</h3>
-          <p>Тот, что в чате выше. Разделы «Обо мне», «Услуги», «Проекты», у каждой услуги своя карточка с кнопкой «Хочу такой же». Если клиент пишет через бота, сообщение сразу приходит мне с его именем и @username.</p>
-          <p>Все тексты, кнопки и картинка лежат в одном YAML-файле, так что меню можно поменять без программиста. Бот работает круглосуточно на моём сервере в Docker, есть 19 автотестов.</p>
-          <p class="stack">Python, aiogram 3, pydantic, Docker, pytest</p>
-          <p class="work__links">
-            <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Открыть бота ↗</a>
-            <a class="under" href="https://github.com/qyvrex/case_portfolio" target="_blank" rel="noopener">Код на GitHub ↗</a>
-          </p>
-        </div>
-      </article>
-
-      <article class="work">
-        <p class="work__meta">Сайт · 2026</p>
-        <div>
-          <h3>Этот сайт</h3>
-          <p>Одна страница на HTML и CSS, без фреймворков и шаблонов. Живёт на GitHub Pages и быстро грузится даже на слабом интернете.</p>
-          <p class="stack">HTML, CSS, GitHub Pages</p>
-          <p class="work__links">
-            <a class="under" href="https://github.com/qyvrex/qyvrex.github.io" target="_blank" rel="noopener">Код на GitHub ↗</a>
-          </p>
-        </div>
-      </article>
+      <div class="get">
+        <h3>Что остаётся у&nbsp;вас</h3>
+        <ul>
+          <li>Исходный код и&nbsp;все доступы: бот и&nbsp;сайт принадлежат вам, а&nbsp;не&nbsp;мне.</li>
+          <li>Инструкция, как самому менять тексты, цены и&nbsp;кнопки.</li>
+          <li>Месяц после запуска бесплатно исправляю ошибки, если что-то работает не&nbsp;так, как договорились.</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="block wrap" id="how">
-      <h2>Как работаем</h2>
-      <div class="how">
-        <p>Сначала вы&nbsp;пишете, что нужно, хоть парой фраз. Я&nbsp;задаю вопросы, и&nbsp;мы договариваемся, что именно будет в&nbsp;боте или на&nbsp;сайте: какие кнопки, экраны, тексты. Это до&nbsp;кода, чтобы потом ничего не&nbsp;переделывать.</p>
-        <p>Дальше я&nbsp;делаю и&nbsp;по ходу показываю, что получается. Правим вместе, пока не&nbsp;понравится. В&nbsp;конце запускаю, отдаю вам код и&nbsp;показываю, как самому менять тексты и&nbsp;цены.</p>
-        <p class="how__pay"><b>Оплата</b> криптой (USDT) по&nbsp;счёту из&nbsp;моего бота. Обычно предоплата 30–50%, остальное после запуска. Бот сам пришлёт подтверждение, как только деньги придут.</p>
+    <section class="block block--split wrap" id="faq">
+      <div class="block__head">
+        <h2>Частые вопросы</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Сколько времени это займёт?</summary>
+          <p>Зависит от&nbsp;задачи. Визитку или лендинг обычно делаю за&nbsp;несколько дней, бота для записи или магазин за&nbsp;одну–три недели. Точный срок называю до&nbsp;оплаты.</p>
+        </details>
+        <details>
+          <summary>Как проходит оплата?</summary>
+          <p>Я&nbsp;присылаю ссылку на&nbsp;счёт в&nbsp;моём боте, вы&nbsp;оплачиваете через платёжный сервис Platega. Сейчас принимаю криптовалюту, например USDT. Как только деньги приходят, бот сам присылает подтверждение и&nbsp;вам, и&nbsp;мне.</p>
+        </details>
+        <details>
+          <summary>Что если результат не&nbsp;понравится?</summary>
+          <p>Всё, что будет сделано, мы&nbsp;фиксируем до&nbsp;начала работы, а&nbsp;промежуточные версии вы&nbsp;видите по&nbsp;ходу. Если готовое не&nbsp;совпадает с&nbsp;договорённостью, переделываю без доплаты. Остаток вы&nbsp;платите только после того, как всё проверили.</p>
+        </details>
+        <details>
+          <summary>Где будет работать бот?</summary>
+          <p>Боту нужен сервер, который работает круглосуточно. Помогу выбрать недорогой и&nbsp;всё настрою. Сервер оформляется на&nbsp;вас, поэтому бот не&nbsp;зависит от&nbsp;меня.</p>
+        </details>
+        <details>
+          <summary>Можно потом что-то поменять?</summary>
+          <p>Тексты, цены и&nbsp;кнопки вы&nbsp;меняете сами по&nbsp;инструкции. Новые функции добавлю по&nbsp;отдельной договорённости, а&nbsp;в&nbsp;код может заглянуть и&nbsp;любой другой разработчик.</p>
+        </details>
+        <details>
+          <summary>Почему дешевле, чем в&nbsp;студии?</summary>
+          <p>Я&nbsp;работаю один, без менеджеров и&nbsp;офиса, и&nbsp;сейчас собираю портфолио. Качество можно проверить заранее: проекты выше работают, а&nbsp;их&nbsp;код открыт.</p>
+        </details>
       </div>
     </section>
 
     <section class="contact wrap" id="order">
-      <h2>Есть задача? Оставьте заявку.</h2>
-      <p>Можно коротко: что за&nbsp;бизнес и&nbsp;что должен уметь бот или сайт. Отвечу в&nbsp;течение дня и&nbsp;подскажу, как лучше сделать. Telegram для этого не&nbsp;нужен.</p>
+      <div class="contact__intro">
+        <h2>Расскажите о&nbsp;задаче</h2>
+        <p>Можно коротко: что за&nbsp;бизнес и&nbsp;что должен уметь бот или сайт. Отвечу в&nbsp;течение дня, подскажу, как лучше сделать, и&nbsp;назову цену. Это ни&nbsp;к&nbsp;чему не&nbsp;обязывает, а&nbsp;Telegram для заявки не&nbsp;нужен.</p>
+      </div>
 
-      <form class="order" id="order-form" novalidate>
-        <div class="order__row">
-          <label>Как к&nbsp;вам обращаться
-            <input name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Анна">
+      <div class="contact__form">
+        <form class="order" id="order-form" novalidate>
+          <div class="order__row">
+            <label>Как к&nbsp;вам обращаться
+              <input name="name" autocomplete="name" required minlength="2" maxlength="60" placeholder="Анна">
+            </label>
+            <label>Как с&nbsp;вами связаться
+              <input name="contact" required minlength="3" maxlength="100" placeholder="@username, телефон или e-mail">
+            </label>
+          </div>
+          <label>Что нужно
+            <select name="service" required>
+              <option value="shop">Бот-магазин, от&nbsp;25&nbsp;000&nbsp;₽</option>
+              <option value="leads" selected>Бот для заявок и&nbsp;записи, от&nbsp;15&nbsp;000&nbsp;₽</option>
+              <option value="card">Бот-визитка, от&nbsp;5&nbsp;000&nbsp;₽</option>
+              <option value="site">Сайт или лендинг, от&nbsp;8&nbsp;000&nbsp;₽</option>
+              <option value="other">Другое / пока не&nbsp;знаю</option>
+            </select>
           </label>
-          <label>Как с&nbsp;вами связаться
-            <input name="contact" required minlength="3" maxlength="100" placeholder="@username, телефон или e-mail">
+          <label>Задача
+            <textarea name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Например: барбершоп, нужен бот для записи к&nbsp;трём мастерам с&nbsp;напоминаниями"></textarea>
           </label>
-        </div>
-        <label>Что нужно
-          <select name="service" required>
-            <option value="shop">Бот-магазин, от&nbsp;25&nbsp;000&nbsp;₽</option>
-            <option value="leads" selected>Бот для заявок и&nbsp;записи, от&nbsp;15&nbsp;000&nbsp;₽</option>
-            <option value="card">Бот-визитка, от&nbsp;5&nbsp;000&nbsp;₽</option>
-            <option value="site">Сайт или лендинг, от&nbsp;8&nbsp;000&nbsp;₽</option>
-            <option value="other">Другое / пока не&nbsp;знаю</option>
-          </select>
-        </label>
-        <label>Задача
-          <textarea name="message" rows="5" required minlength="10" maxlength="2000" placeholder="Например: барбершоп, нужен бот для записи к&nbsp;трём мастерам с&nbsp;напоминаниями"></textarea>
-        </label>
-        <!-- скрытое поле-ловушка для спам-ботов: человек его не видит -->
-        <input class="order__hp" name="w" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <p class="order__error" id="order-error" role="alert" hidden></p>
-        <div class="order__actions">
-          <button class="btn btn--big" type="submit">Отправить заявку</button>
-          <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">или написать в&nbsp;Telegram</a>
-        </div>
-        <p class="order__legal">Нажимая «Отправить заявку», вы соглашаетесь с&nbsp;<a class="under" href="privacy/">политикой конфиденциальности</a> и&nbsp;<a class="under" href="terms/">пользовательским соглашением</a>.</p>
-      </form>
+          <!-- скрытое поле-ловушка для спам-ботов: человек его не видит -->
+          <input class="order__hp" name="w" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="order__error" id="order-error" role="alert" hidden></p>
+          <div class="order__actions">
+            <button class="btn btn--big" type="submit">Отправить заявку</button>
+            <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener noreferrer">или написать в&nbsp;Telegram</a>
+          </div>
+          <p class="order__legal">Нажимая «Отправить заявку», вы соглашаетесь с&nbsp;<a class="under" href="privacy/">политикой конфиденциальности</a> и&nbsp;<a class="under" href="terms/">пользовательским соглашением</a>.</p>
+        </form>
 
-      <div class="order__done" id="order-done" hidden>
-        <p class="order__done-title">✅ Заявка отправлена</p>
-        <p>Спасибо! Я&nbsp;свяжусь с&nbsp;вами по&nbsp;указанному контакту в&nbsp;течение дня.</p>
+        <div class="order__done" id="order-done" hidden>
+          <p class="order__done-title">✅ Заявка отправлена</p>
+          <p>Спасибо! Я&nbsp;свяжусь с&nbsp;вами по&nbsp;указанному контакту в&nbsp;течение дня.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -196,10 +264,10 @@
   <footer class="foot wrap">
     <span>© <span id="year">2026</span> qyvrex</span>
     <span class="foot__links">
-      <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener">Поддержка: @port_qq_bot</a>
+      <a class="under" href="https://t.me/port_qq_bot" target="_blank" rel="noopener noreferrer">Поддержка: @port_qq_bot</a>
       <a class="under" href="terms/">Пользовательское соглашение</a>
       <a class="under" href="privacy/">Политика конфиденциальности</a>
-      <a class="under" href="https://github.com/qyvrex" target="_blank" rel="noopener">GitHub</a>
+      <a class="under" href="https://github.com/qyvrex" target="_blank" rel="noopener noreferrer">GitHub</a>
     </span>
   </footer>
 
