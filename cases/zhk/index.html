@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Кейс: сайт жилого комплекса с выбором квартиры — qyvrex</title>
+  <meta name="description" content="Сайт застройщика с объёмными домами: выбор квартиры на фасаде, планировки, расчёт рассрочки, заявки и админка отдела продаж. Python, FastAPI, Three.js.">
+  <meta name="theme-color" content="#eef2ee">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Кейс: сайт жилого комплекса с выбором квартиры">
+  <meta property="og:description" content="В доме горят окна свободных квартир. Менеджер меняет статус, и окно гаснет.">
+  <meta property="og:image" content="https://qyvrex.github.io/cases/zhk/img/cover.jpg">
+  <meta property="og:url" content="https://qyvrex.github.io/cases/zhk/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Unbounded:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css?v=6">
+  <link rel="stylesheet" href="../barber/case.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+
+  <header class="top">
+    <div class="wrap top__inner">
+      <a class="name" href="../../">qyvrex</a>
+      <nav class="top__links" aria-label="Разделы">
+        <a href="../../#work">← Все работы</a>
+        <a href="https://t.me/port_qq_bot" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="case-head wrap">
+        <p class="case-meta">Кейс · Сайт с админкой · 2026 · Демо</p>
+        <h1>Сайт жилого комплекса: квартиру выбирают прямо на&nbsp;фасаде дома</h1>
+        <p class="hero__lead">В&nbsp;доме горят окна свободных квартир. Покупатель нажимает на&nbsp;окно, смотрит планировку, считает рассрочку и&nbsp;оставляет заявку. Менеджер отмечает квартиру проданной, и&nbsp;окно на&nbsp;сайте гаснет.</p>
+        <div class="hero__actions">
+          <a class="btn" href="https://zhk.104-245-245-147.sslip.io:8443/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
+          <a class="under" href="https://zhk.104-245-245-147.sslip.io:8443/#flats" target="_blank" rel="noopener noreferrer">Сразу к&nbsp;выбору квартиры ↗</a>
+        </div>
+        <dl class="facts">
+          <div><dt>Что внутри</dt><dd>сайт, выбор квартир, админка</dd></div>
+          <div><dt>В&nbsp;демо</dt><dd>3 дома, 156 квартир</dd></div>
+          <div><dt>Стек</dt><dd>Python, FastAPI, Three.js, SQLite, Docker</dd></div>
+        </dl>
+      </header>
+
+      <figure class="wrap shot-wide">
+        <a href="https://zhk.104-245-245-147.sslip.io:8443/" target="_blank" rel="noopener noreferrer"><img src="img/cover.jpg" width="1280" height="800" alt="Первый экран сайта ЖК «Лоцман»: три дома на набережной, заголовок «Выберите своё окно»"></a>
+      </figure>
+
+      <section class="block wrap">
+        <h2>Задача</h2>
+        <div class="prose">
+          <p>Покупатель хочет быстро понять, какие квартиры свободны, сколько они стоят и&nbsp;как выглядят. Отделу продаж нужно, чтобы на&nbsp;сайте не&nbsp;висели проданные квартиры, а&nbsp;статусы и&nbsp;цены менялись без программиста.</p>
+          <p class="aside">Это демо: жилой комплекс «Лоцман», квартиры и&nbsp;цены вымышлены. Сам сайт настоящий, его можно открыть и&nbsp;пройти весь путь до&nbsp;заявки. Для реального комплекса меняются дома, квартиры, тексты и&nbsp;цвета.</p>
+        </div>
+      </section>
+
+      <section class="block wrap">
+        <h2>Как выбирает покупатель</h2>
+        <figure class="shot-wide">
+          <img src="img/picker.jpg" width="1280" height="800" loading="lazy" alt="Выбор квартиры: объёмный дом с горящими окнами и список свободных квартир с ценами">
+        </figure>
+        <ul class="rows">
+          <li><h3>Окно вместо таблицы</h3><p>Свободные квартиры светятся, в&nbsp;брони штора опущена, проданные тёмные. Дом можно повернуть и&nbsp;посмотреть вечером или днём.</p></li>
+          <li><h3>Фильтры</h3><p>Комнаты, площадь, цена и&nbsp;этаж, поиск по&nbsp;одному дому или по&nbsp;всем сразу. Рядом обычный список, если так удобнее.</p></li>
+          <li><h3>Избранное и&nbsp;сравнение</h3><p>Понравившиеся квартиры можно сравнить в&nbsp;одной таблице, отправить подборку ссылкой или оставить заявку сразу на&nbsp;все.</p></li>
+          <li><h3>Рассрочка</h3><p>Покупатель двигает взнос и&nbsp;срок и&nbsp;видит платёж в&nbsp;месяц. Расчёт помечен как предварительный.</p></li>
+        </ul>
+        <figure class="shot-wide">
+          <img src="img/card.jpg" width="1280" height="800" loading="lazy" alt="Карточка квартиры: планировка с мебелью, цена, кнопка заявки и расчёт рассрочки">
+        </figure>
+      </section>
+
+      <section class="block wrap">
+        <h2>На&nbsp;телефоне</h2>
+        <ul class="screens screens--two">
+          <li><img src="img/phone-1.jpg" width="692" height="1498" loading="lazy" alt="Первый экран сайта на телефоне"><span>Первый экран</span></li>
+          <li><img src="img/phone-2.jpg" width="692" height="1498" loading="lazy" alt="Карточка двухкомнатной квартиры на телефоне"><span>Карточка квартиры</span></li>
+        </ul>
+      </section>
+
+      <section class="block wrap">
+        <h2>Что видит отдел продаж</h2>
+        <figure class="shot-wide">
+          <img src="img/admin.jpg" width="1280" height="800" loading="lazy" alt="Админка: сетка квартир по этажам и секциям, справа статус и цена выбранной квартиры">
+        </figure>
+        <ul class="rows">
+          <li><h3>Шахматка квартир</h3><p>Статус и&nbsp;цена меняются в&nbsp;пару нажатий. Открытые страницы сайта обновляются сразу, без перезагрузки.</p></li>
+          <li><h3>Заявки</h3><p>Кто, какая квартира, откуда пришёл человек. Статусы, заметки и&nbsp;выгрузка таблицей, уведомления можно включить в&nbsp;Telegram.</p></li>
+          <li><h3>Квартиры из&nbsp;таблицы</h3><p>Список загружается файлом CSV. Перед сохранением админка показывает, что изменится.</p></li>
+          <li><h3>Настройки без программиста</h3><p>Название, логотип, цвета, тексты, материал стен и&nbsp;форма крыши.</p></li>
+        </ul>
+      </section>
+
+      <section class="block wrap">
+        <h2>Под капотом</h2>
+        <ul class="rows">
+          <li><h3>Дома строятся из&nbsp;данных</h3><p>Этажи, секции и&nbsp;окна собираются из&nbsp;таблицы квартир, поэтому новый дом не&nbsp;нужно рисовать заново. Чужих фото и&nbsp;рендеров на&nbsp;сайте нет.</p></li>
+          <li><h3>Запасной вид</h3><p>Если браузер не&nbsp;тянет объёмную сцену, сайт сам покажет плоский рисунок дома. Выбор квартир работает так&nbsp;же.</p></li>
+          <li><h3>Защита</h3><p>Вход в&nbsp;админку с&nbsp;ограничением попыток, лимит заявок с&nbsp;одного адреса, проверка загружаемых файлов, HTTPS.</p></li>
+          <li><h3>Надёжность</h3><p>271 автотест. Работает на&nbsp;VPS в&nbsp;Docker, база и&nbsp;заявки переживают обновления.</p></li>
+        </ul>
+        <p class="stack stack--case">Python · FastAPI · SQLite · Three.js · HTML, CSS, JavaScript без сборки · Docker · Caddy · pytest</p>
+      </section>
+    </article>
+
+    <section class="contact wrap">
+      <h2>Нужен сайт с&nbsp;выбором и&nbsp;заявками?</h2>
+      <p>Так можно продавать не&nbsp;только квартиры: подойдёт коттеджам, апартаментам, офисам или местам в&nbsp;зале. Напишите, что продаёте, и&nbsp;я&nbsp;назову цену и&nbsp;срок до&nbsp;оплаты.</p>
+      <a class="btn btn--big" href="../../#order">Оставить заявку</a>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <span>© <span id="year">2026</span> qyvrex</span>
+    <a class="under" href="../../">← На главную</a>
+  </footer>
+  <script src="../../script.js" defer></script>
+</body>
+</html>
